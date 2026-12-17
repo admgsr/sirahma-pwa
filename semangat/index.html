@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="description" content="Aplikasi SEMANGAT Griya Sehat Rahmawati">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="../icon-192.png">
+  <title>SEMANGAT – Griya Sehat Rahmawati</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; }
+    body { display: flex; flex-direction: column; overflow: hidden; background: #f4f8f7; color: #173b38; font-family: Arial, Helvetica, sans-serif; }
+    header { min-height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 14px; background: #0f766e; color: #fff; }
+    .brand { display: flex; flex-direction: column; gap: 2px; }
+    .brand strong { font-size: 16px; letter-spacing: .4px; }
+    .brand span { font-size: 11px; opacity: .92; }
+    #install { display: none; min-height: 42px; padding: 0 14px; border: 0; border-radius: 8px; background: #fff; color: #0f766e; font-weight: 700; }
+    #notice { display: none; padding: 9px 12px; background: #fff4db; color: #694b00; text-align: center; font-size: 13px; }
+    iframe { display: block; width: 100%; flex: 1; min-height: 0; border: 0; background: #fff; }
+    @media (display-mode: standalone) { header { padding-top: max(8px, env(safe-area-inset-top)); } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><strong>SEMANGAT</strong><span>Griya Sehat Rahmawati</span></div>
+    <button id="install" type="button">Instal Aplikasi</button>
+  </header>
+  <div id="notice">Koneksi internet diperlukan untuk menggunakan SEMANGAT. Periksa jaringan lalu muat ulang halaman.</div>
+  <iframe
+    title="Aplikasi SEMANGAT"
+    src="https://script.google.com/macros/s/AKfycbz6LnbidJY2ufuGNcV6BMtsFE1iE5UpErDMkUhjcqwolhrHfd65wruoFNcZjIkNT4tt/exec"
+    allow="camera; microphone"
+    referrerpolicy="strict-origin-when-cross-origin">
+  </iframe>
+  <script>
+    let deferredPrompt = null;
+    const installButton = document.getElementById("install");
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      deferredPrompt = event;
+      installButton.style.display = "block";
+    });
+    installButton.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installButton.style.display = "none";
+    });
+    window.addEventListener("appinstalled", () => {
+      deferredPrompt = null;
+      installButton.style.display = "none";
+    });
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+          .catch((error) => console.error("Service worker gagal didaftarkan:", error));
+      });
+    }
+    const notice = document.getElementById("notice");
+    window.addEventListener("offline", () => notice.style.display = "block");
+    window.addEventListener("online", () => notice.style.display = "none");
+  </script>
+</body>
+</html>
