@@ -1,27 +1,23 @@
 {
-  "id": "/sirahma-pwa/",
-  "name": "SEMANGAT - Griya Sehat Rahmawati",
-  "short_name": "SEMANGAT",
-  "description": "Aplikasi Sistem Manajemen Akuntansi dan Keuangan Terpadu Griya Sehat Rahmawati",
-  "lang": "id",
+  "name": "SIRAHMA - Griya Sehat Rahmawati",
+  "short_name": "SIRAHMA",
+  "description": "Sistem Informasi Griya Sehat Rahmawati",
   "start_url": "/sirahma-pwa/",
   "scope": "/sirahma-pwa/",
   "display": "standalone",
-  "orientation": "any",
+  "orientation": "portrait",
   "background_color": "#ffffff",
   "theme_color": "#0f766e",
   "icons": [
     {
       "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     },
     {
       "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     }
   ]
 }
